@@ -1,0 +1,53 @@
+# 花札の絵
+
+Wikimedia Commonsの作品です。ライセンスは [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ja)。
+絵のファイルは変更していません。画面では、月と点数の表示を上に重ねています。
+
+- `0.svg`: [Hanafuda January Hikari Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_January_Hikari_Alt.svg) / Louie Mantia, すけじょ
+- `1.svg`: [Hanafuda January Tanzaku Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_January_Tanzaku_Alt.svg) / Louie Mantia, すけじょ
+- `2.svg`: [Hanafuda January Kasu 1 Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_January_Kasu_1_Alt.svg) / Louie Mantia, すけじょ
+- `3.svg`: [Hanafuda January Kasu 2 Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_January_Kasu_2_Alt.svg) / Louie Mantia, すけじょ
+- `4.svg`: [Hanafuda February Tane Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_February_Tane_Alt.svg) / Louie Mantia, すけじょ
+- `5.svg`: [Hanafuda February Tanzaku Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_February_Tanzaku_Alt.svg) / Louie Mantia, すけじょ
+- `6.svg`: [Hanafuda February Kasu 1 Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_February_Kasu_1_Alt.svg) / Louie Mantia, すけじょ
+- `7.svg`: [Hanafuda February Kasu 2 Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_February_Kasu_2_Alt.svg) / Louie Mantia, すけじょ
+- `8.svg`: [Hanafuda March Hikari Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_March_Hikari_Alt.svg) / Louie Mantia, すけじょ
+- `9.svg`: [Hanafuda March Tanzaku Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_March_Tanzaku_Alt.svg) / Louie Mantia, すけじょ
+- `10.svg`: [Hanafuda March Kasu 1 Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_March_Kasu_1_Alt.svg) / Louie Mantia, すけじょ
+- `11.svg`: [Hanafuda March Kasu 2 Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_March_Kasu_2_Alt.svg) / Louie Mantia, すけじょ
+- `12.svg`: [Hanafuda April Tane Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_April_Tane_Alt.svg) / Louie Mantia, すけじょ
+- `13.svg`: [Hanafuda April Tanzaku Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_April_Tanzaku_Alt.svg) / Louie Mantia, すけじょ
+- `14.svg`: [Hanafuda April Kasu 1 Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_April_Kasu_1_Alt.svg) / Louie Mantia, すけじょ
+- `15.svg`: [Hanafuda April Kasu 2 Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_April_Kasu_2_Alt.svg) / Louie Mantia, すけじょ
+- `16.svg`: [Hanafuda May Tane Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_May_Tane_Alt.svg) / Louie Mantia, すけじょ
+- `17.svg`: [Hanafuda May Tanzaku Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_May_Tanzaku_Alt.svg) / Louie Mantia, すけじょ
+- `18.svg`: [Hanafuda May Kasu 1 Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_May_Kasu_1_Alt.svg) / Louie Mantia, すけじょ
+- `19.svg`: [Hanafuda May Kasu 2 Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_May_Kasu_2_Alt.svg) / Louie Mantia, すけじょ
+- `20.svg`: [Hanafuda June Tane Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_June_Tane_Alt.svg) / Louie Mantia, すけじょ
+- `21.svg`: [Hanafuda June Tanzaku Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_June_Tanzaku_Alt.svg) / Louie Mantia, すけじょ
+- `22.svg`: [Hanafuda June Kasu 1 Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_June_Kasu_1_Alt.svg) / Louie Mantia, すけじょ
+- `23.svg`: [Hanafuda June Kasu 2 Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_June_Kasu_2_Alt.svg) / Louie Mantia, すけじょ
+- `24.svg`: [Hanafuda July Tane Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_July_Tane_Alt.svg) / Louie Mantia, すけじょ
+- `25.svg`: [Hanafuda July Tanzaku Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_July_Tanzaku_Alt.svg) / Louie Mantia, すけじょ
+- `26.svg`: [Hanafuda July Kasu 1 Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_July_Kasu_1_Alt.svg) / Louie Mantia, すけじょ
+- `27.svg`: [Hanafuda July Kasu 2 Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_July_Kasu_2_Alt.svg) / Louie Mantia, すけじょ
+- `28.svg`: [Hanafuda August Hikari Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_August_Hikari_Alt.svg) / Louie Mantia, すけじょ
+- `29.svg`: [Hanafuda August Tane Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_August_Tane_Alt.svg) / Louie Mantia, すけじょ
+- `30.svg`: [Hanafuda August Kasu 1 Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_August_Kasu_1_Alt.svg) / Louie Mantia, すけじょ
+- `31.svg`: [Hanafuda August Kasu 2 Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_August_Kasu_2_Alt.svg) / Louie Mantia, すけじょ
+- `32.svg`: [Hanafuda September Tane Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_September_Tane_Alt.svg) / Louie Mantia, すけじょ
+- `33.svg`: [Hanafuda September Tanzaku Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_September_Tanzaku_Alt.svg) / Louie Mantia, すけじょ
+- `34.svg`: [Hanafuda September Kasu 1 Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_September_Kasu_1_Alt.svg) / Louie Mantia, すけじょ
+- `35.svg`: [Hanafuda September Kasu 2 Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_September_Kasu_2_Alt.svg) / Louie Mantia, すけじょ
+- `36.svg`: [Hanafuda October Tane Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_October_Tane_Alt.svg) / Louie Mantia, すけじょ
+- `37.svg`: [Hanafuda October Tanzaku Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_October_Tanzaku_Alt.svg) / Louie Mantia, すけじょ
+- `38.svg`: [Hanafuda October Kasu 1 Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_October_Kasu_1_Alt.svg) / Louie Mantia, すけじょ
+- `39.svg`: [Hanafuda October Kasu 2 Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_October_Kasu_2_Alt.svg) / Louie Mantia, すけじょ
+- `40.svg`: [Hanafuda November Hikari Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_November_Hikari_Alt.svg) / Louie Mantia, すけじょ
+- `41.svg`: [Hanafuda November Tane Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_November_Tane_Alt.svg) / Louie Mantia, すけじょ
+- `42.svg`: [Hanafuda November Tanzaku Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_November_Tanzaku_Alt.svg) / Louie Mantia, すけじょ
+- `43.svg`: [Hanafuda November Kasu Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_November_Kasu_Alt.svg) / Louie Mantia, すけじょ
+- `44.svg`: [Hanafuda December Hikari Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_December_Hikari_Alt.svg) / Louie Mantia, すけじょ
+- `45.svg`: [Hanafuda December Kasu 1 Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_December_Kasu_1_Alt.svg) / Louie Mantia, すけじょ
+- `46.svg`: [Hanafuda December Kasu 2 Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_December_Kasu_2_Alt.svg) / Louie Mantia, すけじょ
+- `47.svg`: [Hanafuda December Kasu 3 Alt.svg](https://commons.wikimedia.org/wiki/File:Hanafuda_December_Kasu_3_Alt.svg) / Louie Mantia, すけじょ

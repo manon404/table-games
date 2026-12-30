@@ -15,4 +15,4 @@
 
 花札のルール: 札の点は光20・絵札10・短冊5・カラ(カス)0で、240÷人数が基準点。役は1役20点で、ほかの全員から1人ずつもらう。さらしあり。ルールは待合室の「花札のルール一覧」で、2人用・3人用を別々に変えられる(`js/hanafuda.js` の `RULES` が最初の値)。4人以上は、1人(5人なら2人)が降りて3人で遊ぶのが最初の設定。
 
-花札の絵: `cards/ready.js` の `CARD_ART` が `null` のときは、`js/art.js` の内蔵の絵を使う。
+花札の絵: Wikimedia Commonsの伝統的な絵柄(Louie Mantia、すけじょ / CC BY-SA 4.0)48枚を `cards/` に置いている。出典は `cards/CREDITS.md`。`cards/ready.js` の `CARD_ART` を `null` にすると、`js/art.js` の内蔵の絵に戻る。
