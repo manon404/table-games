@@ -36,7 +36,8 @@ const Screens = (() => {
       ? row('長さ', boss ? seg('rounds', o.rounds, [[1, '東風戦（短い）'], [2, '半荘']]) : val(o.rounds === 1 ? '東風戦' : '半荘')) + row('赤ドラ', boss ? seg('red', o.red, [[true, 'あり'], [false, 'なし']]) : val(o.red ? 'あり' : 'なし'))
       : row('人数', boss ? seg('n', n, [2, 3, 4, 5].map(x => [x, x + '人'])) : val(n + '人')) + row('回数', boss ? seg('months', o.months, [[1, '1回'], [3, '3回'], [6, '6回'], [12, '12回']]) : val(o.months + '回'))
         + (n > 3 ? row(`${n}人のとき`, boss ? seg('rest', o.rest, [['pick', '降りる人を決めて3人'], ['turn', '順番に休んで3人'], ['all', '全員で']]) : val({ pick: '降りる人を決めて3人で', turn: '順番に休んで3人で', all: '全員で' }[o.rest])) : '') + btn('rules', boss ? '花札のルール一覧・変更' : '花札のルール一覧', 'line')}
-    ${row('席と最初の親', boss ? seg('seat', o.seat, [['rand', 'ランダム'], ['fix', '名前の並び順']]) : val(o.seat === 'fix' ? '名前の並び順' : 'ランダム'))}${o.seat === 'fix' ? `<p class="small">上の人が最初の親です。${boss && !r.solo ? '「↑」で並べ替えられます。' : ''}</p>` : ''}</section>
+    ${row('席と最初の親', boss ? seg('seat', o.seat, [['rand', 'ランダム'], ['fix', '名前の並び順']]) : val(o.seat === 'fix' ? '名前の並び順' : 'ランダム'))}${o.seat === 'fix' ? `<p class="small">上の人が最初の親です。${boss && !r.solo ? '「↑」で並べ替えられます。' : ''}</p>` : ''}
+    ${!r.solo || (hf && n > 3) ? row(hf && n > 3 ? '見学・休みの人に手札を' : hf ? '見学の人に手札を' : '見学の人に手牌を', boss ? seg('show', !!o.show, [[false, '見せない'], [true, '見せる']]) : val(o.show ? '見せる' : '見せない')) + (o.show ? `<p class="small">対戦中、${hf && n > 3 ? '見学・休みの人' : '見学の人'}には全員の${hf ? '手札' : '手牌'}が見えます。</p>` : '') : ''}</section>
     <footer>${boss ? `<p>${cpu ? `足りない${cpu}人はコンピューターが入ります` : 'メンバーがそろいました'}</p>${btn('start', 'はじめる', 'big gold')}` : `<p>部屋を作った人が始めるのを待っています</p>`}</footer></div>`;
   }
 
@@ -48,11 +49,11 @@ const Screens = (() => {
   };
   function mahjong(r, v, u) {
     const me = v.me, base = Math.max(0, me), rel = i => (i - base + 4) % 4, red = v.opt.red, my = me >= 0 ? v.p[me] : null, last = v.last;
-    const wait = v.p.map(p => p.river.length - 1);
+    const wait = v.p.map(p => p.river.length - 1), peek = me < 0 && v.phase !== 'end' && v.p.every(p => p.hand); // peek: 見学で全員の手牌が見える
     const layer = v.p.map((p, i) => {
       const k = rel(i), rows = [p.river.slice(0, 6), p.river.slice(6, 12), p.river.slice(12)]; let idx = 0;
       return `<div class="layer l${k}"><div class="river">${rows.map(rw => `<div>${rw.map(x => { const lt = last && last.i === i && idx === wait[i] && !x.c && last.t === x.t; idx++; const t = tile(x.t, (x.c ? 'gone ' : '') + (x.g ? 'tg ' : '') + (lt ? 'last' : ''), '', red); return x.r ? `<i class="side">${t}</i>` : t; }).join('')}</div>`).join('')}</div>
-      <div class="edge"><span class="closed">${k === 0 && me >= 0 ? '' : p.hand ? p.hand.map(t => tile(t, '', '', red)).join('') : Array(p.n).fill(back()).join('')}</span><span class="melds">${p.melds.map(m => meldHtml(m, red)).join('')}</span></div></div>`;
+      <div class="edge"><span class="closed">${k === 0 && me >= 0 ? '' : p.hand && !peek ? p.hand.map(t => tile(t, '', '', red)).join('') : Array(p.n).fill(back()).join('')}</span><span class="melds">${p.melds.map(m => meldHtml(m, red)).join('')}</span></div></div>`;
     }).join('');
     const plates = v.p.map((p, i) => `<div class="plate p${rel(i)} ${v.phase === 'discard' && v.turn === i ? 'turn' : ''}"><b class="w ${i === v.dealer ? 'oya' : ''}">${M.WIND[M.wind(v, i)]}</b><span class="nm">${esc(r.seats[i]?.name)}</span><span class="sc">${num(p.score)}</span>${p.riichi ? '<em>リーチ</em>' : r.seats[i]?.off ? '<em class="off">切断中</em>' : ''}</div>`).join('');
     const h = u.hint && my && v.phase !== 'end' ? M.hint(v) : null;
@@ -63,6 +64,8 @@ const Screens = (() => {
       const main = my.hand.filter(t => t !== my.drawn).sort((a, b) => a - b), all = my.drawn != null ? [...main, my.drawn] : main;
       hand = all.map(t => { const ok = can.includes(t), good = h?.rec === t; return tile(t, (t === my.drawn ? 'drawn ' : '') + (u.sel === t ? 'sel ' : '') + (turn && !ok ? 'dim ' : '') + (turn && good && !u.riichi ? 'good ' : ''), `role="button" tabindex="0" data-a="tile" data-t="${t}" aria-label="${M.kindName(t >> 2)}"`, red); }).join('');
     }
+    // 見学の人に見せる、全員の手牌（引いた牌は少し離す）
+    const peeks = peek ? `<div class="peek">${v.p.map((p, i) => `<div class="${v.phase === 'discard' && v.turn === i ? 'turn' : ''}"><b class="nm">${esc(r.seats[i]?.name)}</b><span>${p.hand.filter(t => t !== p.drawn).sort((a, b) => a - b).map(t => tile(t, '', '', red)).join('')}${p.drawn != null ? tile(p.drawn, 'pd', '', red) : ''}</span></div>`).join('')}</div>` : '';
     // ヒント行
     let hl = '';
     if (me < 0) hl = '見学中です'; else if (v.phase !== 'end') {
@@ -79,10 +82,10 @@ const Screens = (() => {
     for (const a of A) { if (a.t === 'pon') ab(a, 'ポン' + (A.filter(x => x.t === 'pon').length > 1 ? mini(a) : '')); if (a.t === 'chi') ab(a, 'チー' + (A.filter(x => x.t === 'chi').length > 1 ? mini(a) : '')); if (a.t === 'kan') ab(a, 'カン'); if (a.t === 'ankan' || a.t === 'kakan') ab(a, 'カン' + tile(a.k * 4 + 1, 'xs', '', false)); if (a.t === 'kyushu') ab(a, '九種九牌で流す'); }
     const ps = A.find(a => a.t === 'pass'); if (ps) ab(ps, 'スキップ', 'ghost');
     const tp = v.wait[0];
-    return `<div class="play mj"><header><span class="dora"><small>ドラ表示</small>${v.dora.map(t => tile(t, 'xs', '', red)).join('')}</span>${btn('nocall', '鳴かない', 'pill ' + (u.nocall ? 'on' : ''), `aria-pressed="${!!u.nocall}"`)}${btn('yaku', '役', 'pill')}${btn('menu', 'メニュー', 'pill')}</header>
+    return `<div class="play mj ${peek ? 'peeking' : ''}"><header><span class="dora"><small>ドラ表示</small>${v.dora.map(t => tile(t, 'xs', '', red)).join('')}</span>${btn('nocall', '鳴かない', 'pill ' + (u.nocall ? 'on' : ''), `aria-pressed="${!!u.nocall}"`)}${btn('yaku', '役', 'pill')}${btn('menu', 'メニュー', 'pill')}</header>
     <div class="stage">${layer}<div class="center"><b>${esc(v.label)}</b><span>残り <b>${v.left}</b></span>${v.sticks ? `<span>供託 ${v.sticks}本</span>` : ''}</div>${plates}</div>
     <div class="hintline">${hl || (tp != null && tp !== me ? `${esc(r.seats[tp]?.name)}の番` : '')}</div>
-    <div class="acts">${B.join('')}</div><div class="hand ${turn ? 'my' : ''}">${hand}</div></div>`;
+    ${peek ? peeks : `<div class="acts">${B.join('')}</div><div class="hand ${turn ? 'my' : ''}">${hand}</div>`}</div>`;
   }
   function mjResult(r, v) {
     const x = v.result, nm = i => esc(r.seats[i]?.name), red = v.opt.red; let h = `<h2>${esc(x.title || (x.from == null ? 'ツモ' : 'ロン'))}</h2><p class="sub">${esc(x.label)}</p>`;
@@ -126,12 +129,13 @@ const Screens = (() => {
     if (u.hint && my && !my.out && !['end', 'drop'].includes(v.phase)) { const hs = H.hint(v), th = v.p.flatMap((p, i) => i === me ? [] : H.hint(v, i).filter(x => x.miss && !x.any).map(x => [i, x]));
       const need = x => x.more ? `あと${x.more}枚` : 'あと' + x.miss.map(c => H.CARDS[c].name).join('か');
       if (hs.length || th.length) aim = `<div class="aims">${hs.map(x => `<span><b>${x.n}</b>${need(x)}</span>`).join('')}${th.slice(0, 2).map(([i, x]) => `<span class="th">${esc(r.seats[i]?.name)}が<b>${x.n}</b>${need(x)}</span>`).join('')}</div>`; }
-    const open = p => p.open.length ? `<div class="open"><small>手札</small>${p.open.map(c => hana(c, 'op1')).join('')}</div>` : '';
+    const peek = (me < 0 || my.out) && v.p.some(p => p.hand?.length); // 見学・休みで全員の手札が見える
+    const open = p => peek ? (p.hand?.length ? `<div class="open peekh">${p.hand.map(c => hana(c, 'op1')).join('')}</div>` : '') : p.open.length ? `<div class="open"><small>手札</small>${p.open.map(c => hana(c, 'op1')).join('')}</div>` : '';
     // 場も手札も、置き場所を動かさない（なくなった所は空きのまま）
     const slots = [...Array(Math.max(10, v.field.length, ...v.hold.map(h => h.at + 1))).keys()].map(k => { const c = v.field[k], h = v.hold.find(h => h.at === k); return `<span class="slot">${h ? h.cards.map((x, i) => hana(x, 'st', `style="--i:${i}"`)).join('') : c != null ? hana(c, targets.includes(c) ? 'hit' : '', `role="button" tabindex="0" data-a="field" data-c="${c}" aria-label="${H.CARDS[c].name}"`) : ''}</span>`; }).join('');
     const hand = (my?.first || []).map(c => my.hand.includes(c) ? hana(c, (sel === c ? 'sel ' : '') + (u.hint && plays.length && !can(c) ? 'no ' : ''), `role="button" tabindex="0" data-a="card" data-c="${c}" aria-label="${H.CARDS[c].name}"`) : '<i class="hana gone"></i>').join('');
     return `<div class="play hf"><header><b>${v.month + 1}<small>/${v.opt.months}回戦</small></b><span class="gname">${n === 2 ? 'とっぱ' : n === 3 ? 'ばか' : '花札'}</span>${btn('yaku', '役', 'pill')}${btn('menu', 'メニュー', 'pill')}</header>
-    <div class="ops o${ops.length}">${ops.map(i => `<div class="op" data-seat="${i}">${bar(i)}${v.p[i].out ? '' : capHtml(v.p[i].cap, i)}${open(v.p[i])}</div>`).join('')}</div>
+    <div class="ops o${ops.length} ${peek && n < 4 ? "one" : ""}">${ops.map(i => `<div class="op" data-seat="${i}">${bar(i)}${v.p[i].out ? '' : capHtml(v.p[i].cap, i)}${open(v.p[i])}</div>`).join('')}</div>
     <div class="table"><div class="deck"><span class="slot"><i class="hana hb"></i>${v.flip != null ? hana(v.flip, 'flip') : ''}</span><small>山 ${v.deck}</small></div><div class="field">${slots}</div></div>
     <div class="hintline">${hl}</div>${dropA ? `<div class="acts">${btn('act', '出る', 'red', 'data-i="0"')}${btn('act', '降りる（今回は休み）', '', 'data-i="1"')}</div>` : ''}
     ${my ? `<div class="mine" data-seat="${me}">${bar(me)}${my.out ? '' : capHtml(my.cap, me)}${aim}</div>${my.first.length ? `<div class="hhand ${plays.length || dropA ? 'my' : ''} c${my.first.length > 5 ? Math.ceil(my.first.length / 2) : 5}">${hand}</div>` : ''}` : ''}</div>`;

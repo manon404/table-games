@@ -150,9 +150,9 @@ const Hanafuda = (() => {
   // 点数をそのままにして回数を足す
   function extend(s, m) { if (s.phase === 'end' && s.result.over) { s.opt = { ...s.opt, months: s.month + 1 + m }; s.result.over = false; next(s); } }
   const waiting = s => s.phase === 'sara' ? Object.keys(s.pend).map(Number) : ['play', 'pick', 'drop'].includes(s.phase) ? [s.turn] : [];
-  function view(s, me) {
+  function view(s, me, all = false) { // all: 見学・休みの人に全員の手札を見せる
     return { game: 'hanafuda', me, k: s.k, phase: s.phase, turn: s.turn, month: s.month, dealer: s.dealer, opt: s.opt, field: s.field, hold: s.hold, deck: s.deck.length, flip: s.flip, need: s.need, ev: s.ev, result: s.result, ready: s.ready,
-      acts: me >= 0 ? actions(s, me) : [], p: s.p.map((p, i) => ({ score: p.score, cap: p.cap, n: p.hand.length, sara: p.sara, open: p.open, out: p.out, hand: i === me ? p.hand : null, first: i === me ? p.first : null })) };
+      acts: me >= 0 ? actions(s, me) : [], p: s.p.map((p, i) => ({ score: p.score, cap: p.cap, n: p.hand.length, sara: p.sara, open: p.open, out: p.out, hand: all || i === me ? p.hand : null, first: i === me ? p.first : null })) };
   }
 
   // あと少しでできる役（ヒント）。ほかの人に取られて、もう作れない役は出さない

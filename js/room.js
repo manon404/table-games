@@ -11,7 +11,7 @@ const Room = (() => {
 
   const limits = o => o.game === 'mahjong' ? [4, 4] : [2, 5];
   function freshRoom(name, solo) {
-    return { code: '', solo, host: myId, members: [{ id: myId, name, on: true, watch: false }], o: { game: 'mahjong', rounds: 1, red: true, months: 3, n: 3, rest: 'pick', seat: 'rand', y: store.get('rules2', {}) }, G: null, seats: [] };
+    return { code: '', solo, host: myId, members: [{ id: myId, name, on: true, watch: false }], o: { game: 'mahjong', rounds: 1, red: true, months: 3, n: 3, rest: 'pick', seat: 'rand', show: false, y: store.get('rules2', {}) }, G: null, seats: [] };
   }
   const player = () => R.members.filter(m => !m.watch);
 
@@ -27,7 +27,10 @@ const Room = (() => {
   }
   const away = s => { if (!s.id) return true; const m = R.members.find(m => m.id === s.id); return !m || (!m.on && Date.now() - (m.off || 0) > AWAY); };
   function pubRoom() { return { code: R.code, solo: R.solo, host: R.host, members: R.members.map(({ id, name, on, watch }) => ({ id, name, on, watch })), o: R.o, seats: R.seats.map(s => { const m = R.members.find(m => m.id === s.id); return { id: s.id, name: s.name, cpu: !s.id, off: !!s.id && !(m && m.on) }; }) }; }
-  function viewFor(id) { return R.G ? Eng[R.G.game].view(R.G, R.seats.findIndex(s => s.id === id)) : null; }
+  function viewFor(id) { // 「見せる」のときだけ、見学と休みの人へ全員の手札も送る
+    if (!R.G) return null; const i = R.seats.findIndex(s => s.id === id);
+    return Eng[R.G.game].view(R.G, i, !!R.o.show && (i < 0 || !!R.G.p[i].out));
+  }
   function changed() {
     const room = pubRoom();
     if (role === 'host') { store.set('room4', { R, t: Date.now() }); for (const [id, c] of conns) if (c.open) c.send({ t: 's', room, v: viewFor(id) }); }

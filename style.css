@@ -100,3 +100,8 @@ summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:p
 .hf .slot:has(.hana){z-index:auto}.hf .op,.hf .mine{position:relative}
 .rrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 4px;border-bottom:1px dotted #0004}.rrow>span:first-child{flex:1;line-height:1.35}.rrow small{display:block;color:#6d5144}.rrow.ch{background:#efb93a55}.panel .step{background:#0001;grid-template-columns:44px 56px 44px;flex:none}.seg.wide{display:grid;grid-template-columns:1fr 1fr;color:#fff}.panel .seg .on{color:var(--ink)}
 .opts .line{margin:8px 0}.opts .orow{align-items:center}.lobby .seg{flex-wrap:wrap}
+/* 見学・休みの人に見せる、全員の手牌と手札 */
+.peek{display:grid;gap:5px;align-content:center;flex:1;padding:4px 8px;max-width:560px;width:100%;margin:0 auto;--tw:min(calc((min(100vw,560px) - 88px)/14 - 1px),32px)}
+.peek>div{display:grid;grid-template-columns:56px 1fr;gap:6px;align-items:center}.peek .nm{font-size:13px}.peek .turn .nm{color:var(--gold)}.peek span{display:flex;gap:1px}.peek .pd{margin-left:5px;outline:2px solid #8fd6c8}
+.peekh{gap:3px;padding:5px 0 3px;--hw:30px}.peekh .hana{flex:0 1 var(--hw);width:auto}
+.ops.one{grid-template-columns:1fr}.one .peekh{--hw:38px;gap:5px}.one .op .cap{min-height:36px}

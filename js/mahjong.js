@@ -374,7 +374,7 @@ const Mahjong = (() => {
   const waiting = s => s.phase === 'call' ? Object.keys(s.pend).filter(i => !s.resp[i]).map(Number) : s.phase === 'discard' ? [s.turn] : [];
 
   // 他の人の手牌を伏せた、その人用の盤面
-  function view(s, me) {
+  function view(s, me, all = false) { // all: 見学の人に全員の手牌を見せる
     const end = s.phase === 'end';
     return {
       game: 'mahjong', me, phase: s.phase, turn: s.turn, round: s.round, kyoku: s.kyoku, honba: s.honba, sticks: s.sticks, dealer: s.dealer, label: label(s), left: left(s),
@@ -382,8 +382,8 @@ const Mahjong = (() => {
       // 誰が鳴けるかは本人以外に見せない
       wait: s.phase === 'discard' ? [s.turn] : [],
       p: s.p.map((p, i) => ({ score: p.score, melds: p.melds, river: p.river, riichi: p.riichi, n: p.hand.length, cut: p.cut,
-        hand: i === me || (end && (s.result.wins?.some(w => w.i === i) || s.result.tenpai?.[i].length)) ? p.hand : null,
-        drawn: i === me ? p.drawn : p.drawn != null, fur: i === me && (p.tempF || p.richF) })),
+        hand: all || i === me || (end && (s.result.wins?.some(w => w.i === i) || s.result.tenpai?.[i].length)) ? p.hand : null,
+        drawn: all || i === me ? p.drawn : p.drawn != null, fur: i === me && (p.tempF || p.richF) })),
     };
   }
 
