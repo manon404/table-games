@@ -21,7 +21,7 @@ const Hanafuda = (() => {
     ['同じ月を4枚そろえる役', [['m0', '松', '1月を4枚', 20, '点', 10, 300], ['m3', '藤', '4月を4枚', 0, '点', 10, 300], ['m4', '菖蒲（かんこ）', '5月を4枚', 0, '点', 10, 300], ['m6', '萩（いぬ）', '7月を4枚', 0, '点', 10, 300], ['m10', '雨', '11月を4枚', 0, '点', 10, 300], ['m11', '桐', '12月を4枚', 20, '点', 10, 300]]],
     ['短冊の役', [['nana', '短冊の役（雨入り）', 'なしにすると、短冊の役は全部なし', 20, '点', 10, 300], ['nanaD', '短冊の役（雨なし）', '雨を使わずにそろえたとき', 20, '点', 10, 300], ['nanaN', '必要な枚数', '', 7, '枚', 1, 10], ['nanaP', '1枚増えるごと', '', 20, '点', 10, 100], ['rain', '雨の札4枚を、全部短冊に数える', 'なしなら、短冊の絵の1枚だけ', true]]],
     ['カラの役', [['kasu', 'カラの役', '', 20, '点', 10, 300], ['kasuN', '必要な枚数', '', 12, '枚', 1, 20], ['kasuP', '1枚増えるごと', '', 20, '点', 10, 100]]],
-    ['さらし（配られた手札で）', [['sara1', 'トイチ・タンイチ', '絵札か短冊が1枚だけで、残りが全部カラ。全部見せる', 20, '点', 10, 300], ['saraA', '総ガラ', '手札が全部カラ。全部見せる', 40, '点', 10, 300], ['sara3', '三本ざらし', '同じ月が3枚。その3枚を見せる', 20, '点', 10, 300], ['sara2', '三族一（さんぞくいち）', '同じ月2枚が3組と、残り1枚。全部見せる', 20, '点', 10, 300]]],
+    ['さらし（配られた手札で）', [['sara1', 'トイチ・タンイチ', '絵札か短冊が1枚だけで、残りが全部カラ。全部見せる', 20, '点', 10, 300], ['saraA', '総ガラ', '手札が全部カラ。全部見せる', 40, '点', 10, 300], ['sara3', '三本ざらし', '同じ月が3枚。その3枚を見せる', 20, '点', 10, 300], ['sara2', '三族一（さんぞくいち）', '同じ月2枚が3組と、残り1枚（3枚・2枚・2枚でもよい）。全部見せる', 20, '点', 10, 300]]],
     ['そのほか', [['fuke', 'ふけ', '取った札の点が少ないともらえる', 0, '点', 10, 300], ['fukeN', 'ふけになる点', 'この点以下', 25, '点', 5, 60], ['kowa', '手札に同じ月4枚で配り直し', '場に4枚のときは、いつも配り直し', true]]]];
   const FLAT = RULES.flatMap(g => g[1]), DEF = Object.fromEntries(FLAT.map(r => [r[0], r[3]]));
   const DEF2 = { m11: 0, sara1: 0, saraA: 0, sara3: 0, sara2: 0 }; // 2人のときだけ違う最初の値
@@ -56,7 +56,7 @@ const Hanafuda = (() => {
     if (!kinds.size) { if (v.saraA) out.push({ t: 'sara', k: 'all', nm: '総ガラ', pt: v.saraA, open: hand.slice() }); }
     else if (v.sara1) { const x = hand.filter(c => CARDS[c].type !== 'kasu'); if (x.length === 1 && ['tane', 'tan'].includes(CARDS[x[0]].type)) out.push({ t: 'sara', k: 'one', nm: CARDS[x[0]].type === 'tane' ? 'トイチ' : 'タンイチ', pt: v.sara1, open: hand.slice() }); }
     if (v.sara3) for (let m = 0; m < 12; m++) { const g = hand.filter(c => mon(c) === m); if (g.length === 3) out.push({ t: 'sara', k: 'm' + m, nm: '三本ざらし（' + MONTH[m] + '）', pt: v.sara3, open: g }); }
-    if (v.sara2 && hand.length === 7 && MONTH.filter((_, m) => hand.filter(c => mon(c) === m).length === 2).length === 3) out.push({ t: 'sara', k: 'san', nm: '三族一', pt: v.sara2, open: hand.slice() });
+    if (v.sara2 && hand.length === 7 && MONTH.filter((_, m) => hand.filter(c => mon(c) === m).length >= 2).length === 3) out.push({ t: 'sara', k: 'san', nm: '三族一', pt: v.sara2, open: hand.slice() });
     // 2つ以上できたときは、全部まとめてさらすこともできる（点は全部もらえる）
     if (out.length > 1) { const all = { t: 'sara', k: 'sum', nm: out.map(o => o.nm).join('＋'), pt: out.reduce((a, o) => a + o.pt, 0), open: [...new Set(out.flatMap(o => o.open))].sort((a, b) => a - b), list: out.map(o => [o.nm, o.pt]) }; return [all, ...out.filter(o => o.open.length < all.open.length)]; } // 見せる札が同じなら、点の低い方は出さない
     return out;
